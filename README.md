@@ -13,7 +13,7 @@ A self-hosted monitoring and logging stack running on Docker Compose.
 ## Quick Start
 1. Clone the repo: `git clone <your-repo-url>`
 2. Start the stack: `sudo docker compose up -d`
-3. Access Grafana at `http://<SERVER-IP>:3000` (admin/admin).
+3. Access Grafana at `http://<SERVER-IP>:3000` (user admin, password from your .env file).
 
 ## Grafana Setup
 1. Add Prometheus data source: `http://prometheus:9090`
