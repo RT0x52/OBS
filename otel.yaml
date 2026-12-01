@@ -1,0 +1,38 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+      http:
+  filelog:
+    include:
+      - /var/log/syslog
+      - /var/log/auth.log
+    start_at: beginning
+    include_file_path: true
+
+processors:
+  resource/labvm:
+    attributes:
+      - key: service.name
+        value: labvm-system
+        action: insert
+      - key: host.name
+        value: labvm
+        action: insert
+  batch:
+
+exporters:
+  prometheusremotewrite:
+    endpoint: http://prometheus:9090/api/v1/write
+  otlphttp/loki:
+    endpoint: http://loki:3100/otlp
+
+service:
+  pipelines:
+    metrics:
+      receivers: [otlp]
+      exporters: [prometheusremotewrite]
+    logs:
+      receivers: [otlp, filelog]
+      processors: [resource/labvm, batch]
+      exporters: [otlphttp/loki]
