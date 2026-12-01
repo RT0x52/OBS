@@ -1,5 +1,6 @@
-# Home Lab Observability Stack
 
+# Home Lab Observability Stack
+<img width="1896" height="981" alt="Capture d&#39;écran 2026-12-01 111102" src="https://github.com/user-attachments/assets/8908ac7e-e8ff-4ac8-955c-85a079f4c0f0" />
 A self-hosted monitoring and logging stack on Docker Compose, running on an Ubuntu Server VM (Proxmox). It collects CPU, RAM, disk and network metrics from the VM and ships system logs to Grafana.
 
 ## Architecture
